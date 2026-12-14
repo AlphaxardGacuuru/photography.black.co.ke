@@ -4,6 +4,7 @@ import { AppProvider } from "@/contexts/AppContext"
 import AppContextInjector from "@/components/AppContextInjector"
 import CsrfInitializer from "@/components/CsrfInitializer"
 import Navigation from "@/app/Navigation"
+import SiteFooter from "@/components/SiteFooter"
 
 const nunitoFont = Nunito({
 	subsets: ["latin"],
@@ -37,6 +38,7 @@ const RootLayout = ({ children }) => {
 					<AppContextInjector>
 						<Navigation />
 						{children}
+						<SiteFooter />
 					</AppContextInjector>
 				</AppProvider>
 			</body>

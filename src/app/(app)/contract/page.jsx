@@ -1,3 +1,4 @@
+import Link from "next/link"
 import ApplicationLogo from "@/components/ApplicationLogo"
 import Btn from "@/components/ui/button"
 import LoadingImage from "@/components/ui/loading-image"
@@ -22,6 +23,7 @@ const Contract = () => {
 					</div>
 
 					<form className="grid gap-6">
+						{/* Name Start */}
 						<div className="grid gap-2">
 							<label
 								htmlFor="name"
@@ -37,7 +39,9 @@ const Contract = () => {
 								className="h-12 rounded-xl border border-[#d5b26d]/70 bg-[#fffaf2] px-4 text-[#2f2a24] outline-none transition focus:border-[#c9973e] focus:ring-2 focus:ring-[#d5b26d]/35"
 							/>
 						</div>
+						{/* Name End */}
 
+						{/* Package Start */}
 						<div className="grid gap-2">
 							<label
 								htmlFor="package"
@@ -62,9 +66,11 @@ const Contract = () => {
 								<option>Family Shoot</option>
 							</select>
 						</div>
+						{/* Package End */}
 
 						<div className="grid gap-3 rounded-xl border border-[#d5b26d]/60 bg-[#fff8eb] p-4">
 							<p className="text-sm font-medium text-[#4b3f31]">Add-ons</p>
+							{/* Drone Start */}
 							<label className="flex items-center gap-3 text-sm text-[#5a4f42]">
 								<input
 									type="checkbox"
@@ -73,6 +79,8 @@ const Contract = () => {
 								/>
 								Drone
 							</label>
+							{/* Drone End */}
+							{/* Live Streaming Start */}
 							<label className="flex items-center gap-3 text-sm text-[#5a4f42]">
 								<input
 									type="checkbox"
@@ -81,9 +89,11 @@ const Contract = () => {
 								/>
 								Live Streaming
 							</label>
+							{/* Live Streaming End */}
 						</div>
 
 						<div className="grid gap-6 sm:grid-cols-2">
+							{/* Date Start */}
 							<div className="grid gap-2">
 								<label
 									htmlFor="date"
@@ -97,6 +107,8 @@ const Contract = () => {
 									className="h-12 rounded-xl border border-[#d5b26d]/70 bg-[#fffaf2] px-4 text-[#2f2a24] outline-none transition focus:border-[#c9973e] focus:ring-2 focus:ring-[#d5b26d]/35"
 								/>
 							</div>
+							{/* Date End */}
+							{/* Duration Start */}
 							<div className="grid gap-2">
 								<label
 									htmlFor="duration"
@@ -112,6 +124,51 @@ const Contract = () => {
 									className="h-12 rounded-xl border border-[#d5b26d]/70 bg-[#fffaf2] px-4 text-[#2f2a24] outline-none transition focus:border-[#c9973e] focus:ring-2 focus:ring-[#d5b26d]/35"
 								/>
 							</div>
+							{/* Duration End */}
+						</div>
+
+						<div className="grid gap-3 rounded-xl border border-[#d5b26d]/60 bg-[#fff8eb] p-4">
+							{/* Terms Start */}
+							<label className="flex items-start gap-3 text-sm leading-6 text-[#5a4f42]">
+								<input
+									type="checkbox"
+									name="terms"
+									required
+									className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#d5b26d]/70 text-[#c9973e]"
+								/>
+								<span>
+									I agree to the{" "}
+									<Link
+										href="/terms"
+										target="_blank"
+										className="text-[#2d261f] underline underline-offset-4">
+										Booking Terms
+									</Link>{" "}
+									and{" "}
+									<Link
+										href="/privacy"
+										target="_blank"
+										className="text-[#2d261f] underline underline-offset-4">
+										Privacy Policy
+									</Link>
+									.
+								</span>
+							</label>
+							{/* Terms End */}
+
+							{/* Portfolio Consent Start */}
+							<label className="flex items-start gap-3 text-sm leading-6 text-[#5a4f42]">
+								<input
+									type="checkbox"
+									name="portfolio_consent"
+									className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#d5b26d]/70 text-[#c9973e]"
+								/>
+								<span>
+									You may feature my photos in your portfolio and social media
+									(optional).
+								</span>
+							</label>
+							{/* Portfolio Consent End */}
 						</div>
 
 						<Btn
