@@ -7,7 +7,8 @@ const fade =
 /**
  * Al's portrait, melted into a dark section. Lighten blending turns the
  * photo's pure black into the site's dark, and an oval fade hides its edges
- * (and the watermark in the corner).
+ * (and the watermark in the corner). Below lg it's drawn wider than its
+ * column so Al fills the width, with the faded sides cropped off.
  */
 const BlendedPortrait = ({ className, priority = false }) => (
 	<LoadingImage
@@ -16,10 +17,13 @@ const BlendedPortrait = ({ className, priority = false }) => (
 		width={1731}
 		height={973}
 		priority={priority}
-		wrapperClassName={className}
+		wrapperClassName={cn("overflow-hidden", className)}
 		overlayClassName="bg-ink"
-		className={cn("h-auto w-full mix-blend-lighten", fade)}
-		sizes="(max-width: 1024px) 100vw, 50vw"
+		className={cn(
+			"-ml-[25%] h-auto w-[150%] max-w-none mix-blend-lighten lg:ml-0 lg:w-full",
+			fade
+		)}
+		sizes="(max-width: 1024px) 150vw, 50vw"
 	/>
 )
 

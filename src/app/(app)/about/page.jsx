@@ -86,7 +86,10 @@ const About = () => {
 							Talk to me on WhatsApp
 						</MyLink>
 					</div>
-					<BlendedPortrait priority />
+					<BlendedPortrait
+						priority
+						className="order-first lg:order-none"
+					/>
 				</div>
 			</section>
 
