@@ -98,6 +98,17 @@ const nextConfig = {
 	// Disable powered by header
 	poweredByHeader: false,
 
+	// The contact page was replaced by the WhatsApp booking form on every page
+	async redirects() {
+		return [
+			{
+				source: "/contact",
+				destination: "/#book",
+				permanent: true,
+			},
+		]
+	},
+
 	// Development optimizations
 	...(process.env.NODE_ENV === "development" && {
 		// Reduce memory usage in development

@@ -13,36 +13,31 @@ import {
 	X,
 } from "lucide-react"
 import ApplicationLogo from "@/components/ApplicationLogo"
+import { email, facebook, instagram, phone, whatsappLink } from "@/lib/contact"
 
 const navItems = [
 	{ href: "/", label: "Home" },
 	{ href: "/about", label: "About Me" },
 	{ href: "/services", label: "Services" },
 	{ href: "/portfolio", label: "Portfolio" },
-	{ href: "/contact", label: "Contact" },
 	{ href: "/contract", label: "Contract" },
 ]
 
 const socialItems = [
-	{ href: "tel:0700364446", label: "Phone", icon: Phone },
-	{ href: "sms:0700364446", label: "SMS", icon: MessageCircle },
 	{
-		href: "mailto:alphaxardgacuuru47@gmail.com?subject=Photography&body=Enquiry",
+		href: whatsappLink(),
+		label: "WhatsApp",
+		icon: MessageCircle,
+		external: true,
+	},
+	{ href: `tel:${phone}`, label: "Phone", icon: Phone },
+	{
+		href: `mailto:${email}?subject=Photography`,
 		label: "Email",
 		icon: Mail,
 	},
-	{
-		href: "https://www.instagram.com/alphaxard_gacuuru",
-		label: "Instagram",
-		icon: Instagram,
-		external: true,
-	},
-	{
-		href: "https://www.facebook.com/alphaxard.gacuuru",
-		label: "Facebook",
-		icon: Facebook,
-		external: true,
-	},
+	{ href: instagram, label: "Instagram", icon: Instagram, external: true },
+	{ href: facebook, label: "Facebook", icon: Facebook, external: true },
 ]
 
 const Navigation = () => {
@@ -137,7 +132,7 @@ const Navigation = () => {
 				<div className="sliding-nav-header">
 					<Link
 						href="/"
-						className="brand-link text-white"
+						className="brand-link"
 						onClick={() => setMenuOpen(false)}>
 						<ApplicationLogo width="12em" />
 					</Link>
@@ -184,6 +179,7 @@ const Navigation = () => {
 					right: 0;
 					z-index: 70;
 					padding: 16px 20px;
+					background: #14110d;
 					transition:
 						background-color 220ms ease,
 						box-shadow 220ms ease,
@@ -191,9 +187,8 @@ const Navigation = () => {
 				}
 
 				.site-header.is-sticky {
-					background: rgba(18, 14, 10, 0.58);
-					backdrop-filter: blur(10px);
-					box-shadow: 0 8px 26px rgba(0, 0, 0, 0.2);
+					background: #14110d;
+					box-shadow: 0 8px 26px rgba(20, 17, 13, 0.2);
 				}
 
 				.site-header-inner {
@@ -205,7 +200,7 @@ const Navigation = () => {
 				}
 
 				.brand-link {
-					color: #fff8ea;
+					color: #f7cf84;
 					text-decoration: none;
 					font-size: 1.05rem;
 					font-weight: 600;
@@ -234,9 +229,9 @@ const Navigation = () => {
 					align-items: center;
 					justify-content: center;
 					border-radius: 999px;
-					border: 1px solid rgba(255, 239, 212, 0.35);
-					background: rgba(220, 181, 112, 0.28);
-					color: #fffaf0;
+					border: 1px solid rgba(247, 207, 132, 0.45);
+					background: transparent;
+					color: #f7cf84;
 					cursor: pointer;
 					transition:
 						background-color 180ms ease,
@@ -246,8 +241,8 @@ const Navigation = () => {
 				.icon-link:hover,
 				.menu-toggle:hover,
 				.close-button:hover {
-					background: rgba(220, 181, 112, 0.42);
-					border-color: rgba(255, 239, 212, 0.55);
+					background: rgba(247, 207, 132, 0.15);
+					border-color: #f7cf84;
 				}
 
 				.menu-toggle,
@@ -259,7 +254,7 @@ const Navigation = () => {
 					position: fixed;
 					inset: 0;
 					z-index: 75;
-					background: rgba(10, 7, 4, 0.45);
+					background: rgba(20, 17, 13, 0.6);
 					opacity: 0;
 					visibility: hidden;
 					transition:
@@ -283,9 +278,8 @@ const Navigation = () => {
 					flex-direction: column;
 					gap: 18px;
 					padding: 22px;
-					background: rgba(32, 24, 16, 0.88);
-					backdrop-filter: blur(16px);
-					border-left: 1px solid rgba(219, 182, 116, 0.42);
+					background: #14110d;
+					border-left: 1px solid rgba(247, 207, 132, 0.25);
 					transform: translateX(104%);
 					transition: transform 300ms cubic-bezier(0.24, 0.9, 0.32, 1);
 				}
@@ -315,14 +309,14 @@ const Navigation = () => {
 					align-items: center;
 					gap: 12px;
 					text-decoration: none;
-					color: rgba(255, 247, 234, 0.82);
+					color: rgba(250, 248, 244, 0.8);
 					font-size: 1.1rem;
 					font-weight: 500;
 					line-height: 1.25;
 					padding: 12px 14px;
 					border-radius: 12px;
-					border: 1px solid rgba(255, 236, 196, 0.08);
-					background: rgba(255, 230, 180, 0.03);
+					border: 1px solid rgba(250, 248, 244, 0.08);
+					background: transparent;
 					isolation: isolate;
 					transition:
 						color 160ms ease,
@@ -336,7 +330,7 @@ const Navigation = () => {
 					font-size: 0.72rem;
 					font-weight: 700;
 					letter-spacing: 0.12em;
-					color: rgba(255, 229, 182, 0.6);
+					color: #f7cf84;
 					min-width: 1.6rem;
 				}
 
@@ -353,7 +347,7 @@ const Navigation = () => {
 					width: 46%;
 					height: 220%;
 					transform: translate(-30%, -50%) rotate(20deg);
-					background: rgba(255, 222, 153, 0.22);
+					background: rgba(247, 207, 132, 0.18);
 					filter: blur(14px);
 					opacity: 0;
 					transition:
@@ -364,11 +358,11 @@ const Navigation = () => {
 				}
 
 				.nav-link-item:hover {
-					color: #fffef9;
-					background: rgba(220, 181, 112, 0.22);
-					border-color: rgba(255, 236, 196, 0.45);
+					color: #faf8f4;
+					background: rgba(247, 207, 132, 0.12);
+					border-color: rgba(247, 207, 132, 0.4);
 					transform: translateX(-2px);
-					box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+					box-shadow: 0 8px 20px rgba(20, 17, 13, 0.18);
 				}
 
 				.nav-link-item:hover .nav-link-flare {
@@ -378,12 +372,12 @@ const Navigation = () => {
 
 				.nav-link-item:focus-visible {
 					outline: none;
-					color: #fffef9;
-					background: rgba(220, 181, 112, 0.24);
-					border-color: rgba(255, 236, 196, 0.62);
+					color: #faf8f4;
+					background: rgba(247, 207, 132, 0.12);
+					border-color: rgba(247, 207, 132, 0.6);
 					box-shadow:
-						0 0 0 3px rgba(255, 217, 145, 0.22),
-						0 12px 28px rgba(0, 0, 0, 0.2);
+						0 0 0 3px rgba(247, 207, 132, 0.22),
+						0 12px 28px rgba(20, 17, 13, 0.2);
 				}
 
 				.nav-link-item:focus-visible .nav-link-flare {
@@ -392,21 +386,21 @@ const Navigation = () => {
 				}
 
 				.nav-link-item.active {
-					color: #fffef9;
-					background: rgba(220, 181, 112, 0.34);
-					border-color: rgba(255, 236, 196, 0.55);
-					box-shadow: inset 0 0 0 1px rgba(255, 236, 196, 0.22);
+					color: #faf8f4;
+					background: rgba(247, 207, 132, 0.18);
+					border-color: rgba(247, 207, 132, 0.5);
+					box-shadow: inset 0 0 0 1px rgba(247, 207, 132, 0.22);
 				}
 
 				.nav-link-item.active .nav-link-index {
-					color: rgba(255, 238, 206, 0.9);
+					color: #f7cf84;
 				}
 
 				.copyright-text {
 					margin-top: auto;
 					font-size: 0.78rem;
 					line-height: 1.45;
-					color: rgba(255, 245, 226, 0.65);
+					color: rgba(250, 248, 244, 0.6);
 				}
 
 				@media (max-width: 768px) {

@@ -44,12 +44,13 @@ const LoadingImage = ({
 				<div
 					aria-hidden="true"
 					className={cn(
-						"absolute inset-0 flex flex-col items-center justify-center gap-2 overflow-hidden rounded-inherit bg-[linear-gradient(145deg,rgba(255,247,232,0.95),rgba(246,230,197,0.9))]",
-						overlayClassName
+						"absolute inset-0 flex flex-col items-center justify-center gap-2 overflow-hidden rounded-inherit",
+						// Its own background, not merged, since tailwind-merge can't
+						// tell the theme's colour names apart from other bg- classes
+						overlayClassName || "bg-ink/10"
 					)}>
-					<div className="pointer-events-none absolute inset-0 animate-pulse bg-[linear-gradient(110deg,rgba(255,255,255,0)_20%,rgba(255,255,255,0.5)_50%,rgba(255,255,255,0)_80%)]" />
-					<Spinner className="relative z-10 h-5 w-5 text-[#c9973e]" />
-					<span className="relative z-10 text-xs font-medium uppercase tracking-[0.18em] text-[#8f6f3c]">
+					<Spinner className="relative z-10 h-5 w-5 text-gold" />
+					<span className="relative z-10 text-xs font-medium uppercase tracking-[0.18em] opacity-70">
 						Loading image
 					</span>
 				</div>

@@ -1,6 +1,7 @@
 import Link from "next/link"
 import LegalDocument from "@/components/legal/LegalDocument"
 import { LEGAL } from "@/lib/legal"
+import { phone, whatsappLink } from "@/lib/contact"
 
 export const metadata = {
 	title: `Booking Terms | ${LEGAL.appName}`,
@@ -217,8 +218,9 @@ const sections = [
 		body: (
 			<p>
 				Questions about these Terms or your booking: email{" "}
-				<a href={`mailto:${LEGAL.contactEmail}`}>{LEGAL.contactEmail}</a> or use
-				any of the options on our <Link href="/contact">Contact</Link> page.
+				<a href={`mailto:${LEGAL.contactEmail}`}>{LEGAL.contactEmail}</a>, call{" "}
+				<a href={`tel:${phone}`}>{phone}</a> or message us on{" "}
+				<a href={whatsappLink()}>WhatsApp</a>.
 			</p>
 		),
 	},

@@ -1,9 +1,10 @@
-import { Nunito, Roboto } from "next/font/google"
+import { Cormorant_Garamond, Nunito, Roboto } from "next/font/google"
 import "@/app/global.css"
 import { AppProvider } from "@/contexts/AppContext"
 import AppContextInjector from "@/components/AppContextInjector"
 import CsrfInitializer from "@/components/CsrfInitializer"
 import Navigation from "@/app/Navigation"
+import ScrollToTopButton from "@/components/ScrollToTopButton"
 import SiteFooter from "@/components/SiteFooter"
 
 const nunitoFont = Nunito({
@@ -24,14 +25,22 @@ const robotoFont = Roboto({
 	adjustFontFallback: true, // Reduce layout shift
 })
 
+const serifFont = Cormorant_Garamond({
+	subsets: ["latin"],
+	display: "swap",
+	weight: ["400", "500", "600"],
+	variable: "--font-serif",
+	adjustFontFallback: true, // Reduce layout shift
+})
+
 const RootLayout = ({ children }) => {
 	return (
 		<html
 			lang="en"
-			className={`${nunitoFont.className} ${robotoFont.variable}`}
+			className={`${nunitoFont.className} ${robotoFont.variable} ${serifFont.variable}`}
 			suppressHydrationWarning>
 			<body
-				className="antialiased font-light bg-gradient-to-br from-[#000000] via-[#1a1a1a] to-[#232323] min-h-screen"
+				className="antialiased font-light bg-paper text-ink min-h-screen"
 				suppressHydrationWarning>
 				<AppProvider>
 					<CsrfInitializer />
@@ -39,6 +48,7 @@ const RootLayout = ({ children }) => {
 						<Navigation />
 						{children}
 						<SiteFooter />
+						<ScrollToTopButton />
 					</AppContextInjector>
 				</AppProvider>
 			</body>
@@ -51,7 +61,7 @@ export const metadata = {
 }
 
 export const viewport = {
-	themeColor: "#000000",
+	themeColor: "#14110d",
 }
 
 export default RootLayout

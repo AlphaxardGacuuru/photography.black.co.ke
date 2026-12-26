@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test"
 import type { Page } from "@playwright/test"
 
-const PAGES = ["/", "/about", "/services", "/portfolio", "/contact", "/contract"]
+const PAGES = ["/", "/about", "/services", "/portfolio", "/contract"]
 
 /** Collects uncaught errors and console errors while a page is open. */
 function watchErrors(page: Page): string[] {
@@ -70,6 +70,13 @@ for (const path of PAGES) {
 		await expect(page.locator("header")).toHaveCount(1)
 	})
 }
+
+test("the old contact page sends people to the booking form", async ({ page }) => {
+	await page.goto("/contact")
+
+	await expect(page).toHaveURL(/\/#book$/)
+	await expect(page.locator("#book")).toBeVisible()
+})
 
 test("the menu moves between pages", async ({ page }) => {
 	await page.goto("/")

@@ -25,9 +25,9 @@ const MyLink = React.forwardRef(
 				style={linkStyle}
 				prefetch={prefetch}
 				className={cn(
-					"p-1 px-5 min-h-[36px] rounded-3xl text-white border border-[#d6b26a]/55 bg-[#d6b26a]/22 backdrop-blur-xl hover:bg-[#d6b26a]/30 hover:border-[#d6b26a]/70 transition-all duration-700 ease-out group inline-flex items-center justify-center font-light font-nunito text-base capitalize",
-					variant === "ghost" &&
-						"bg-[#d6b26a]/12 backdrop-blur-lg hover:bg-[#d6b26a]/22 border-[#d6b26a]/45",
+					"p-1 px-5 min-h-[36px] rounded-full border border-ink bg-transparent text-ink hover:bg-ink hover:text-paper transition-colors duration-300 ease-out group inline-flex items-center justify-center gap-2 font-normal font-nunito text-base",
+					variant === "light" &&
+						"border-paper/80 text-paper hover:bg-paper hover:text-ink",
 					size === "sm" && "p-0.5 px-3",
 					size === "lg" && "p-2 px-8",
 					className

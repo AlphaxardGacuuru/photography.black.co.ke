@@ -6,7 +6,7 @@ export default function manifest() {
 		start_url: "/",
 		display: "standalone",
 		background_color: "#f7cf84",
-		theme_color: "#232323",
+		theme_color: "#14110d",
 		icons: [
 			{
 				src: "/android-chrome-192x192.png",
