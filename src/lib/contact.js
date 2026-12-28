@@ -1,6 +1,6 @@
 export const phone = "0700364446"
 
-export const email = "alphaxardgacuuru47@gmail.com"
+export const email = "al@photography.black.co.ke"
 
 export const instagram = "https://www.instagram.com/alphaxard_gacuuru"
 

@@ -17,7 +17,7 @@ const HomePage = () => {
 
 			<section className="border-b border-ink/15">
 				<div className="mx-auto grid max-w-7xl gap-8 px-6 py-14 sm:px-8 lg:grid-cols-[1.5fr_1fr] lg:items-end">
-					<div className="space-y-5">
+					<div className="reveal space-y-5">
 						<p className="eyebrow">Black Photography</p>
 						<h1 className="text-5xl leading-[1.05] sm:text-6xl">
 							Wedding stories, framed with calm direction and honest emotion
@@ -40,26 +40,28 @@ const HomePage = () => {
 				</div>
 			</section>
 
-			<section className="mx-auto max-w-7xl px-4 py-20 sm:px-8">
-				<div className="mb-10 flex flex-col gap-4 px-2 sm:flex-row sm:items-end sm:justify-between sm:px-0">
-					<div className="space-y-3">
-						<p className="eyebrow">Recent events</p>
-						<h2 className="text-4xl sm:text-5xl">{recentEvent.title}</h2>
+			<section className="grain relative isolate border-b border-ink/15 bg-ink/[0.04]">
+				<div className="mx-auto max-w-7xl px-4 py-20 sm:px-8">
+					<div className="reveal mb-10 flex flex-col gap-4 px-2 sm:flex-row sm:items-end sm:justify-between sm:px-0">
+						<div className="space-y-3">
+							<p className="eyebrow">Recent events</p>
+							<h2 className="text-4xl sm:text-5xl">{recentEvent.title}</h2>
+						</div>
+						<MyLink
+							href="/portfolio"
+							size="lg"
+							className="w-fit">
+							Full portfolio
+						</MyLink>
 					</div>
-					<MyLink
-						href="/portfolio"
-						size="lg"
-						className="w-fit">
-						Full portfolio
-					</MyLink>
+					<PhotoStack photos={recentEvent.photos} />
 				</div>
-				<PhotoStack photos={recentEvent.photos} />
 			</section>
 
-			<section className="bg-ink text-paper">
+			<section className="grain relative isolate bg-ink text-paper">
 				<div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 sm:px-8 lg:grid-cols-2 lg:items-center">
 					<BlendedPortrait />
-					<div className="max-w-xl space-y-6">
+					<div className="reveal max-w-xl space-y-6">
 						<p className="eyebrow">About me</p>
 						<h2 className="text-4xl sm:text-5xl">Hi, I&apos;m Al</h2>
 						<p className="text-lg leading-8 text-paper/75">
@@ -80,7 +82,7 @@ const HomePage = () => {
 			</section>
 
 			<section className="mx-auto max-w-7xl px-6 py-20 sm:px-8">
-				<div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+				<div className="reveal mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 					<div className="space-y-3">
 						<p className="eyebrow">Packages</p>
 						<h2 className="text-4xl sm:text-5xl">

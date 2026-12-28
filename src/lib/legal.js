@@ -9,5 +9,5 @@ export const LEGAL = {
 	website: "https://photography.black.co.ke",
 	lastUpdated: "13 December 2026",
 	privacyEmail: "privacy@black.co.ke",
-	contactEmail: "alphaxardgacuuru47@gmail.com",
+	contactEmail: "al@photography.black.co.ke",
 }

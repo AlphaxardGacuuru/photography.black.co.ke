@@ -20,7 +20,7 @@ const PhotoStack = ({ photos }) => (
 				<figure
 					className="mx-auto w-full max-w-3xl rounded-[1rem] border border-ink/15 bg-paper p-3 shadow-[0_-12px_40px_rgba(20,17,13,0.16)] sm:p-4"
 					style={{ transform: `rotate(${tilts[index % tilts.length]}deg)` }}>
-					<div className="relative h-[min(calc(100svh-230px),calc((100vw-3.5rem)*1.25))] w-full bg-ink/5">
+					<div className="develop relative h-[min(calc(100svh-230px),calc((100vw-3.5rem)*1.25))] w-full bg-ink/5">
 						<LoadingImage
 							src={photo.src}
 							alt={photo.alt}
